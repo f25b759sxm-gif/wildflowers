@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>South Africa's flower season 2026: key destinations</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; height:100vh; display:flex; flex-direction:column; }
+  header { background:#1d3123; color:#fff; padding:14px 22px; z-index:1200; }
+  header h1 { font-size:19px; font-weight:700; }
+  header p { font-size:12.5px; color:#c9dcc9; margin-top:3px; }
+  header .hdr-credit { font-size:10.5px; color:#8fa78f; margin-top:5px; }
+  #wrap { flex:1; display:flex; min-height:0; }
+  #sidebar { width:320px; overflow-y:auto; background:#f7f6f1; border-right:1px solid #ddd; padding:14px; }
+  #map { flex:1; }
+  .group h2 { font-size:12px; text-transform:uppercase; letter-spacing:.6px; margin:14px 0 6px; padding-bottom:4px; border-bottom:2px solid; }
+  .group:first-child h2 { margin-top:0; }
+  .stop { display:flex; align-items:flex-start; gap:9px; padding:7px 8px; border-radius:8px; cursor:pointer; }
+  .stop:hover { background:#e8e6dc; }
+  .badge { flex:0 0 22px; height:22px; border-radius:50%; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .stop b { font-size:13.5px; display:block; color:#222; }
+  .stop span { font-size:11.5px; color:#666; display:block; margin-top:1px; }
+  .legend { background:#fff; padding:10px 12px; border-radius:8px; box-shadow:0 1px 6px rgba(0,0,0,.25); font-size:12px; line-height:1.9; }
+  .legend .dot { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+  .legend .line { display:inline-block; width:22px; border-top:3px solid #7a6a52; margin-right:6px; vertical-align:middle; }
+  .num-icon { border-radius:50%; color:#fff; font-weight:700; font-size:11px; display:flex; align-items:center; justify-content:center; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.45); }
+  .leaflet-popup-content { font-size:13px; line-height:1.45; }
+  .leaflet-popup-content .pk { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; }
+  .foot { font-size:11px; color:#888; margin-top:16px; line-height:1.5; }
+  @media (max-width:700px){ #wrap{flex-direction:column} #sidebar{width:100%; max-height:38vh; order:2} #map{min-height:340px} .legend{font-size:11px; line-height:1.7; padding:8px 10px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>South Africa's flower season 2026: key destinations</h1>
+  <p>Record winter rain has a "superbloom" forecast for 2026. Here's where the wildflowers are likely to peak, depending on the month, from Namaqualand to the West Coast.</p>
+  <p class="hdr-credit">Graphic: Andrew Thompson/News24 &middot; Source: sanparks.org, capenature.co.za, weskustourism.org.za</p>
+</header>
+<div id="wrap">
+  <div id="sidebar"></div>
+  <div id="map"></div>
+</div>
+<script>
+const GROUPS = [
+  { name:"Namaqualand: first blooms, late July to August", short:"Namaqualand: late Jul&ndash;Aug", color:"#d35400" },
+  { name:"Nieuwoudtville, Cederberg & inland: August", short:"Nieuwoudtville & Cederberg: Aug", color:"#7d3c98" },
+  { name:"West Coast & Darling: late August to September", short:"West Coast: late Aug&ndash;Sep", color:"#148f77" },
+  { name:"Cape Town & Peninsula: start point, flowers into October", short:"Cape Peninsula: into Oct", color:"#2471a3" }
+];
+const STOPS = [
+  // Namaqualand (group 0)
+  { g:0, name:"Springbok", ll:[-29.6643,17.8866], note:"Namaqualand's hub town, with fuel, ATMs and supplies for the whole region. Base for Goegap and the national park." },
+  { g:0, name:"Goegap Nature Reserve", ll:[-29.697,17.990], note:"Semi-desert reserve about 15 km east of Springbok, known for spring annuals and quiver trees." },
+  { g:0, name:"Kamieskroon", ll:[-30.2079,17.9351], note:"Small Kamiesberg town on the N7 and the closest village to Namaqua National Park's Skilpad section." },
+  { g:0, name:"Namaqua National Park (Skilpad)", ll:[-30.163,17.756], note:"The classic daisy carpets. Flower-season circular drive is sedan-friendly; much of the rest of the park needs a 4x4. No fuel in the park; Springbok is about 87 km away. Flower Beach Camp runs 14 Aug–13 Sep 2026." },
+  // Inland belt (group 1)
+  { g:1, name:"Nieuwoudtville", ll:[-31.3708,19.1119], note:"'Bulb capital of the world', with up to 25,000 bulbs per square metre in places. Several floral peaks from July to October." },
+  { g:1, name:"Hantam National Botanical Garden", ll:[-31.399,19.161], note:"SANBI garden on the Bokkeveld Plateau outside Nieuwoudtville. Peak season August to mid-October." },
+  { g:1, name:"Vanrhynsdorp", ll:[-31.6086,18.7375], note:"N7 junction town below Vanrhyns Pass, the gateway between the Knersvlakte, Namaqualand and Nieuwoudtville." },
+  { g:1, name:"Clanwilliam & Ramskop Nature Garden", ll:[-32.184,18.891], note:"Ramskop's cultivated flower garden above the dam holds 350+ species. Clanwilliam Wild Flower Show: 28 Aug–6 Sep 2026." },
+  { g:1, name:"Biedouw Valley", ll:[-32.140,19.222], note:"Remote Cederberg valley east of Clanwilliam that floods with colour in August. Flowers with mountain scenery." },
+  // West Coast (group 2)
+  { g:2, name:"Postberg (West Coast NP)", ll:[-33.118,18.005], note:"Open 1 Aug–30 Sep only, 09:00–17:00 (last entry 16:30). The most dependable day-trip displays near Cape Town; go weekdays, on sunny days." },
+  { g:2, name:"West Coast National Park", ll:[-33.196,18.113], note:"Open year-round around Langebaan Lagoon. Flower-season gates from 07:00. Geelbek Visitor Centre takes Postberg hike bookings (open in June, sell out fast)." },
+  { g:2, name:"Langebaan", ll:[-33.0917,18.0322], note:"Lagoon-side base town at the park's northern gate. Combine flowers with beaches and seafood." },
+  { g:2, name:"Darling & Tienie Versfeld Reserve", ll:[-33.3756,18.3819], note:"Renosterveld reserves around town; Tienie Versfeld Wildflower Reserve (free entry) is on the R315 towards Yzerfontein. Darling Wildflower Show: 18–20 Sep 2026." },
+  { g:2, name:"Yzerfontein", ll:[-33.3500,18.1497], note:"Coastal village on the R27 just south of the park, an easy add-on to a Postberg day." },
+  { g:2, name:"Paternoster", ll:[-32.8094,17.8931], note:"Whitewashed fishing village and the overnight favourite for a West Coast flower weekend." },
+  { g:2, name:"Rocherpan Nature Reserve", ll:[-32.602,18.303], note:"CapeNature seasonal-vlei reserve 25 km north of Velddrif, with birds and wildflowers together." },
+  // Cape Town (group 3)
+  { g:3, name:"Cape Town (start)", ll:[-33.9249,18.4241], note:"Natural starting point. Postberg is an easy day trip up the R27; Namaqualand is a multi-day run up the N7." },
+  { g:3, name:"Table Mountain & Cape Peninsula", ll:[-33.9628,18.4098], note:"Fynbos and spring flowers continue on the mountain slopes well beyond the main daisy season." }
+];
+// Driving routes snapped to the road network (OSRM, encoded polylines)
+function decodePoly(str){
+  let idx=0, lat=0, lng=0; const pts=[];
+  while(idx<str.length){
+    let b, shift=0, res=0;
+    do{ b=str.charCodeAt(idx++)-63; res|=(b&0x1f)<<shift; shift+=5; }while(b>=0x20);
+    lat += (res&1) ? ~(res>>1) : (res>>1);
+    shift=0; res=0;
+    do{ b=str.charCodeAt(idx++)-63; res|=(b&0x1f)<<shift; shift+=5; }while(b>=0x20);
+    lng += (res&1) ? ~(res>>1) : (res>>1);
+    pts.push([lat/1e5, lng/1e5]);
+  }
+  return pts;
+}
+// Cape Town > Clanwilliam > Vanrhynsdorp > Kamieskroon > Springbok (N7)
+const N7 = decodePoly("t~`nEolmoBkbG_ySy`i@e~Cgvf@mr^{_n@j_HyaYupBauh@ceQext@yng@avd@~lEcn`@pxSajIuyFgjd@p|VivYnm^uio@olXoye@|fJ__c@ta]a}L~a]giRt{P{|j@rd^udd@dwLixRvvRyae@vzJqxUss@euBanFqjrAlyRcwUalI");
+// Cape Town > Darling > Yzerfontein > West Coast NP > Langebaan > Paternoster > Rocherpan (R27/R315/R45)
+const R27 = decodePoly("t~`nEolmoBs{@ibLagEmvF{aNyhBuiQvX{tH_}Aa{AjbDfGf}BurFuSgwEz_AqsBnqCqzHsCeqXvrRa{ApmEc~B`wAgn@vvKxgBviVmaBsrPcnJnlEycEhPau@`oFukBnnC{lDlbAdc@tp@ycBqiAgdEr~AicA`iDeaCn~@`HjrDesAr`CylAxJweEouG}{EaxDg~LfuDifBqh@kcEjnRguApl@slBv{EqoKtnHdsKorH|iEcnI_zGimHmzHuqOcs@auFufElmAczIebH{dGaaKy|LmjF");
+// Vanrhynsdorp > Nieuwoudtville over Vanrhyns Pass (R27)
+const PASS = decodePoly("xp|_E}tjqBnAua@yyP_pYcbC{kDgdBabBqTcf@}HuqAilAm{@wyJ_lMoWcNs{@|F_eAfw@oTbGxJ}Pa_@bOgGggR`FhS");
+
+const map = L.map('map', { zoomControl:true }).setView([-31.7,18.4], 7);
+const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:18, attribution:'&copy; OpenStreetMap contributors' }).addTo(map);
+const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom:16, attribution:'&copy; OpenTopoMap (CC-BY-SA)' });
+L.control.layers({ 'Street map':osm, 'Terrain':topo }, null, { position:'topright' }).addTo(map);
+
+[N7, R27, PASS].forEach(line =>
+  L.polyline(line, { color:'#7a6a52', weight:3, opacity:.8 }).addTo(map)
+);
+
+const sidebar = document.getElementById('sidebar');
+const sections = GROUPS.map(g => {
+  const div = document.createElement('div');
+  div.className = 'group';
+  div.innerHTML = `<h2 style="color:${g.color};border-color:${g.color}">${g.name}</h2>`;
+  sidebar.appendChild(div);
+  return div;
+});
+
+const markers = STOPS.map((s, i) => {
+  const c = GROUPS[s.g].color;
+  const icon = L.divIcon({ className:'', html:`<div class="num-icon" style="background:${c};width:26px;height:26px">${i+1}</div>`, iconSize:[26,26], iconAnchor:[13,13] });
+  const m = L.marker(s.ll, { icon }).addTo(map)
+    .bindPopup(`<b>${i+1}. ${s.name}</b><br><span class="pk" style="color:${c}">${GROUPS[s.g].name}</span><br>${s.note}`);
+  const el = document.createElement('div');
+  el.className = 'stop';
+  el.innerHTML = `<div class="badge" style="background:${c}">${i+1}</div><div><b>${s.name}</b><span>${s.note}</span></div>`;
+  el.onclick = () => { map.flyTo(s.ll, 10, { duration:.8 }); setTimeout(()=>m.openPopup(), 850); };
+  sections[s.g].appendChild(el);
+  return m;
+});
+
+const foot = document.createElement('div');
+foot.className = 'foot';
+foot.innerHTML = 'Route lines follow the actual road network: the N7 inland to Springbok, the R27 and coastal roads to Rocherpan, and the R27 over Vanrhyns Pass to Nieuwoudtville (simplified geometry). Timing windows are typical; the season shifts with each year\'s rain, so check current flower reports before travelling.<br><br><b>Graphic:</b> Andrew Thompson/News24<br><b>Source:</b> sanparks.org, capenature.co.za, weskustourism.org.za';
+sidebar.appendChild(foot);
+
+const legend = L.control({ position:'bottomright' });
+legend.onAdd = () => {
+  const d = L.DomUtil.create('div', 'legend');
+  d.innerHTML = GROUPS.map(g=>`<div><span class="dot" style="background:${g.color}"></span>${g.short}</div>`).join('')
+    + '<div><span class="line"></span>Driving route (N7 / R27)</div>';
+  return d;
+};
+legend.addTo(map);
+</script>
+</body>
+</html>
