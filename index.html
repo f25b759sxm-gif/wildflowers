@@ -6,65 +6,42 @@
 <title>South Africa's flower season 2026: key destinations</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#25352d}
-html,body{height:100%;background:#f4f5f1}
-body{display:flex;flex-direction:column}
-
-header{flex:0 0 auto;background:#1a3c2e;color:#fff;padding:15px 20px 13px;line-height:1.25}
-header h1{font-size:clamp(1.15rem,2.3vw,1.65rem);font-weight:750;margin:0 0 4px}
-header .subhead{font-size:.92rem;color:rgba(255,255,255,.85);margin:0 0 7px}
-header .credit{font-size:.72rem;color:rgba(255,255,255,.58);margin:0}
-
-.layout{display:flex;flex:1;min-height:0}
-.sidebar{width:320px;flex:0 0 320px;overflow-y:auto;background:#fff;border-right:1px solid #d9ded9;padding:15px 15px 12px}
-.map-wrap{flex:1;min-width:0;position:relative}
-.map-wrap .map{position:absolute;inset:0;background:#dce6df}
-
-.group{margin:0 0 17px}
-.group h2{font-size:.96rem;line-height:1.2;font-weight:750;margin:0 0 5px;padding:0 0 5px;border-bottom:2px solid currentColor}
-.destination{display:flex;gap:9px;padding:7px 5px;border-radius:4px;cursor:pointer;transition:background .15s}
-.destination:hover,.destination:focus{background:#edf2ed;outline:none}
-.badge{flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:50%;width:21px;height:21px;font-size:.7rem;font-weight:750;color:#fff;background:var(--group-color);border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);margin-top:1px}
-.destination .name{font-weight:700;font-size:.83rem;line-height:1.2}
-.destination .note{font-size:.72rem;line-height:1.28;color:#68736c;margin-top:2px}
-.footer-note{border-top:1px solid #d9ded9;padding-top:11px;margin-top:2px;color:#737b76;font-size:.7rem;line-height:1.35}
-
-.marker-badge{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:800;font-size:12px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
-.leaflet-popup-content{line-height:1.4;font-size:13px;margin:11px 14px}
-.leaflet-popup-content strong{font-size:14px}
-.legend{background:rgba(255,255,255,.88);padding:7px 9px;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,.25);font-size:10px;line-height:1.35;color:#3f4b44}
-.legend-row{display:flex;align-items:center;gap:5px;white-space:nowrap;margin:2px 0}
-.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
-.route-swatch{display:inline-block;width:15px;border-top:3px solid #7a6a52;flex:0 0 auto}
-
-@media(max-width:699px){
-  body{display:flex;flex-direction:column;height:auto}
-  .layout{display:flex;flex-direction:column;height:auto}
-  .map-wrap{order:0;height:300px;flex:0 0 300px}
-  .map-wrap .map{position:absolute;inset:0}
-  .sidebar{order:1;width:100%;flex:none;overflow:visible;border-right:0;border-top:1px solid #d9ded9;padding:12px 13px}
-  .group{margin-bottom:13px}
-  .destination{padding:6px 4px}
-}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#f4f5f1}
+header{flex:0 0 auto;background:#1a3c2e;color:#fff;padding:15px 20px 13px;line-height:1.25}header h1{font-size:clamp(1.15rem,2.3vw,1.65rem);margin:0 0 4px;font-weight:750}header .subhead{font-size:.92rem;color:rgba(255,255,255,.85);margin:0 0 7px}header .credit{font-size:.72rem;color:rgba(255,255,255,.58);margin:0}
+.layout{display:flex;flex:1;min-height:0}.sidebar{width:320px;flex:0 0 320px;overflow-y:auto;background:#fff;border-right:1px solid #d9ded9;padding:15px 15px 12px}.map-wrap{flex:1;min-width:0;min-height:0}.map{height:100%;width:100%;background:#dce6df}
+.group{margin:0 0 17px}.group h2{font-size:.96rem;line-height:1.2;margin:0 0 5px;padding:0 0 5px;border-bottom:2px solid currentColor;font-weight:750}.destination{display:flex;gap:9px;padding:7px 5px;border-radius:4px;cursor:pointer;transition:background .15s}.destination:hover,.destination:focus{background:#edf2ed;outline:none}.badge{display:flex;flex:0 0 auto;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:750;background:var(--group-color);border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);width:21px;height:21px;font-size:.7rem;margin-top:1px}.destination .name{font-weight:700;font-size:.83rem;line-height:1.2}.destination .note{font-size:.72rem;line-height:1.28;color:#68736c;margin-top:2px}.footer-note{border-top:1px solid #d9ded9;padding-top:11px;color:#737b76;font-size:.7rem;line-height:1.35;margin-top:2px}
+.marker-badge{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:800;font-size:12px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}.leaflet-popup-content{line-height:1.4;font-size:13px;margin:11px 14px}.leaflet-popup-content strong{font-size:14px}.legend{background:rgba(255,255,255,.88);padding:7px 9px;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,.25);font-size:10px;line-height:1.35;color:#3f4b44}.legend-row{display:flex;align-items:center;gap:5px;white-space:nowrap;margin:2px 0}.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}.route-swatch{display:inline-block;width:15px;border-top:3px solid #7a6a52;flex:0 0 auto}
+@media(max-width:699px){header{padding:12px 14px 11px}header h1{font-size:1.22rem}.layout{display:flex;flex-direction:column}.map-wrap{order:0;flex:0 0 340px;min-height:340px}.sidebar{order:1;width:100%;flex:1;max-height:38vh;border-right:0;border-top:1px solid #d9ded9;padding:12px 13px}.group{margin-bottom:13px}.destination{padding:6px 4px}}
 </style>
 </head>
 <body>
-<header>
-  <h1 id="title"></h1>
-  <p class="subhead" id="subhead"></p>
-  <p class="credit" id="credit"></p>
-</header>
-<div class="layout">
-  <aside class="sidebar" id="sidebar"></aside>
-  <main class="map-wrap"><div id="map" class="map" aria-label="Interactive map of South Africa wildflower destinations"></div></main>
-</div>
+<header><h1 id="title"></h1><p class="subhead" id="subhead"></p><p class="credit" id="credit"></p></header>
+<div class="layout"><aside class="sidebar" id="sidebar"></aside><main class="map-wrap"><div id="map" class="map" aria-label="Interactive map of South Africa wildflower destinations"></div></main></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
 'use strict';
 var data={"title":"South Africa's flower season 2026: key destinations","subhead":"Here's where the wildflowers are likely to peak, depending on the month, from Namaqualand to the West Coast.","credit":"Graphic: Andrew Thompson/News24","source_line":"Source: sanparks.org, capenature.co.za, weskustourism.org.za","groups":[{"id":0,"name":"Namaqualand: first blooms, late July to August","legend_short":"Namaqualand: late Jul-Aug","color":"#d35400"},{"id":1,"name":"Nieuwoudtville, Cederberg & inland: August","legend_short":"Nieuwoudtville & Cederberg: Aug","color":"#7d3c98"},{"id":2,"name":"West Coast & Darling: late August to September","legend_short":"West Coast: late Aug-Sep","color":"#148f77"},{"id":3,"name":"Cape Town & Peninsula: start point, flowers into October","legend_short":"Cape Peninsula: into Oct","color":"#2471a3"}],"destinations":[{"group":0,"name":"Springbok","lat":-29.6643,"lng":17.8866,"note":"Namaqualand's hub town, with fuel, ATMs and supplies for the whole region. Base for Goegap and the national park."},{"group":0,"name":"Goegap Nature Reserve","lat":-29.697,"lng":17.99,"note":"Semi-desert reserve about 15 km east of Springbok, known for spring annuals and quiver trees."},{"group":0,"name":"Kamieskroon","lat":-30.2079,"lng":17.9351,"note":"Small Kamiesberg town on the N7 and the closest village to Namaqua National Park's Skilpad section."},{"group":0,"name":"Namaqua National Park (Skilpid)","lat":-30.163,"lng":17.756,"note":"The classic daisy carpets. Flower-season circular drive is sedan-friendly; much of the rest of the park needs a 4x4. No fuel in the park; Springbok is about 87 km away. Flower Beach Camp runs 14 Aug-13 Sep 2026."},{"group":1,"name":"Nieuwoudtville","lat":-31.3708,"lng":19.1119,"note":"'Bulb capital of the world', with up to 25,000 bulbs per square metre in places. Several floral peaks from July to October."},{"group":1,"name":"Hantam National Botanical Garden","lat":-31.399,"lng":19.161,"note":"SANBI garden on the Bokkeveld Plateau outside Nieuwoudtville. Peak season August to mid-October."},{"group":1,"name":"Vanrhynsdorp","lat":-31.6086,"lng":18.7375,"note":"N7 junction town below Vanrhyns Pass, the gateway between the Knersvlakte, Namaqualand and Nieuwoudtville."},{"group":1,"name":"Clanwilliam & Ramskop Nature Garden","lat":-32.184,"lng":18.891,"note":"Ramskop's cultivated flower garden above the dam holds 350+ species. Clanwilliam Wild Flower Show: 28 Aug-6 Sep 2026."},{"group":1,"name":"Biedouw Valley","lat":-32.14,"lng":19.222,"note":"Remote Cederberg valley east of Clanwilliam that floods with colour in August. Flowers with mountain scenery."},{"group":2,"name":"Postberg (West Coast NP)","lat":-33.118,"lng":18.005,"note":"Open 1 Aug-30 Sep only, 09:00-17:00 (last entry 16:30). The most dependable day-trip displays near Cape Town; go weekdays, on sunny days."},{"group":2,"name":"West Coast National Park","lat":-33.196,"lng":18.113,"note":"Open year-round around Langebaan Lagoon. Flower-season gates from 07:00. Geelbek Visitor Centre takes Postberg hike bookings (open in June, sell out fast)."},{"group":2,"name":"Langebaan","lat":-33.0917,"lng":18.0322,"note":"Lagoon-side base town at the park's northern gate. Combine flowers with beaches and seafood."},{"group":2,"name":"Darling & Tienie Versfeld Reserve","lat":-33.3756,"lng":18.3819,"note":"Renosterveld reserves around town; Tienie Versfeld Wildflower Reserve (free entry) is on the R315 towards Yzerfontein. Darling Wildflower Show: 18-20 Sep 2026."},{"group":2,"name":"Yzerfontein","lat":-33.35,"lng":18.1497,"note":"Coastal village on the R27 just south of the park, an easy add-on to a Postberg day."},{"group":2,"name":"Paternoster","lat":-32.8094,"lng":17.8931,"note":"Whitewashed fishing village and the overnight favourite for a West Coast flower weekend."},{"group":2,"name":"Rocherpan Nature Reserve","lat":-32.602,"lng":18.303,"note":"CapeNature seasonal-vlei reserve 25 km north of Velddrif, with birds and wildflowers together."},{"group":3,"name":"Cape Town (start)","lat":-33.9249,"lng":18.4241,"note":"Natural starting point. Postberg is an easy day trip up the R27; Namaqualand is a multi-day run up the N7."},{"group":3,"name":"Table Mountain & Cape Peninsula","lat":-33.9628,"lng":18.4098,"note":"Fynbos and spring flowers continue on the mountain slopes well beyond the main daisy season."}],"routes":[{"name":"N7 inland: Cape Town > Clanwilliam > Vanrhynsdorp > Kamieskroon > Springbok","encoding":"google-polyline5","polyline":"t~`nEolmoBkbG_ySy`i@e~Cgvf@mr^{_n@j_HyaYupBauh@ceQext@yng@avd@~lEcn`@pxSajIuyFgjd@p|VivYnm^uio@olXoye@|fJ__c@ta]a}L~a]giRt{P{|j@rd^udd@dwLixRvvRyae@vzJqxUss@euBanFqjrAlyRcwUalI"},{"name":"R27 coastal: Cape Town > Darling > Yzerfontein > West Coast NP > Langebaan > Paternoster > Rocherpan","encoding":"google-polyline5","polyline":"t~`nEolmoBs{@ibLagEmvF{aNyhBuiQvX{tH_}Aa{AjbDfGf}BurFuSgwEz_AqsBnqCqzHsCeqXvrRa{ApmEc~B`wAgn@vvKxgBviVmaBsrPcnJnlEycEhPau@`oFukBnnC{lDlbAdc@tp@ycBqiAgdEr~AicA`iDeaCn~@`HjrDesAr`CylAxJweEouG}{EaxDg~LfuDifBqh@kcEjnRguApl@slBv{EqoKtnHdsKorH|iEcnI_zGimHmzHuqOcs@auFufElmAczIebH{dGaaKy|LmjF"},{"name":"Vanrhyns Pass: Vanrhynsdorp > Nieuwoudtville (R27)","encoding":"google-polyline5","polyline":"xp|_E}tjqBnAua@yyP_pYcbC{kDgdBabBqTcf@}HuqAilAm{@wyJ_lMoWcNs{@|F_eAfw@oTbGxJ}Pa_@bOgGggR`FhS"}],"verification_notes":{"postberg_dates":"1 Aug-30 Sep 2026, 09:00-17:00, last entry 16:30 (sanparks.org)","wcnp_main_gates":"Aug 07:00-18:00, Sep 07:00-19:00 (sanparks.org)","superbloom_2026":"Operator prediction off record winter rainfall, via Tourism Update 16 Jul 2026; attribute as a prediction, not fact","clanwilliam_show":"28 Aug-6 Sep 2026 (clanwilliamwildflowershow.com)","darling_show":"18-20 Sep 2026 (Darling Wildflower Society)","viewing":"Flowers open roughly 11:00-15:00 on sunny days; view with the sun behind you"}};
-
+var groupBy={}; data.groups.forEach(function(g){groupBy[g.id]=g;});
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+document.getElementById('title').textContent=data.title;document.getElementById('subhead').textContent=data.subhead;document.getElementById('credit').textContent=data.credit+' | '+data.source_line;
+var map=L.map('map');
+var osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'});
+var topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'&copy; OpenTopoMap (CC-BY-SA)'});
+osm.addTo(map);map.setView([-31.7,18.4],7);L.control.layers({'OpenStreetMap':osm,'Terrain':topo},null,{position:'topright'}).addTo(map);
+function decodePolyline(str, precision){var index=0,lat=0,lng=0,coordinates=[],factor=Math.pow(10,precision);while(index<str.length){var byte,shift=0,result=0;do{byte=str.charCodeAt(index++)-63;result|=(byte&0x1f)<<shift;shift+=5;}while(byte>=0x20);var dLat=((result&1)?~(result>>1):(result>>1));lat+=dLat;shift=0;result=0;do{byte=str.charCodeAt(index++)-63;result|=(byte&0x1f)<<shift;shift+=5;}while(byte>=0x20);var dLng=((result&1)?~(result>>1):(result>>1));lng+=dLng;coordinates.push([lat/factor,lng/factor]);}return coordinates;}
+var markers=[];var sidebar=document.getElementById('sidebar');
+data.destinations.forEach(function(d,i){var g=groupBy[d.group];var icon=L.divIcon({className:'',html:'<div class="marker-badge" style="background:'+esc(g.color)+'">'+(i+1)+'</div>',iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14]});var marker=L.marker([d.lat,d.lng],{icon:icon}).addTo(map);marker.bindPopup('<strong>'+esc(d.name)+'</strong><br><span style="color:'+esc(g.color)+';font-weight:700">'+esc(g.name)+'</span><br>'+esc(d.note));markers.push(marker);});
+data.routes.forEach(function(r){L.polyline(decodePolyline(r.polyline,5),{color:'#7a6a52',weight:3,opacity:.8}).bindTooltip(esc(r.name)).addTo(map);});
+data.groups.forEach(function(g){var section=document.createElement('section');section.className='group';section.innerHTML='<h2 style="color:'+esc(g.color)+'">'+esc(g.name)+'</h2>';data.destinations.forEach(function(d,i){if(d.group!==g.id)return;var row=document.createElement('div');row.className='destination';row.tabIndex=0;row.style.setProperty('--group-color',g.color);row.innerHTML='<span class="badge">'+(i+1)+'</span><span><div class="name">'+esc(d.name)+'</div><div class="note">'+esc(d.note)+'</div></span>';function open(){map.flyTo([d.lat,d.lng],10,{duration:1.2});markers[i].openPopup();}row.addEventListener('click',open);row.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});section.appendChild(row);});sidebar.appendChild(section);});
+var footer=document.createElement('div');footer.className='footer-note';footer.innerHTML=esc(data.credit)+' | '+esc(data.source_line);sidebar.appendChild(footer);
+var legend=L.control({position:'bottomright'});legend.onAdd=function(){var div=L.DomUtil.create('div','legend');data.groups.forEach(function(g){div.innerHTML+='<div class="legend-row"><span class="legend-dot" style="background:'+esc(g.color)+'"></span><span>'+esc(g.legend_short)+'</span></div>';});div.innerHTML+='<div class="legend-row"><span class="route-swatch"></span><span>Driving route (N7 / R27)</span></div>';L.DomEvent.disableClickPropagation(div);return div;};legend.addTo(map);
+function resize(){map.invalidateSize();}setTimeout(resize,100);window.addEventListener('resize',resize);
+})();
+</script>
+</body>
+</html>
 var groupBy={};data.groups.forEach(function(g){groupBy[g.id]=g;});
 function esc(v){return String(v).replace(/[&<>"']/g,function(c){return{'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c];});}
 
